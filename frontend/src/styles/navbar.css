@@ -1,0 +1,124 @@
+/* Navbar container */
+.nav-links {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 100%;
+}
+
+/* Navbar links */
+.nav-links a {
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Active link indicator */
+.nav-indicator {
+  height: 2px;
+  border-radius: 2px;
+  background-color: #D4C19C; /* Gold color from logo */
+  box-shadow: 0 2px 8px rgba(212, 193, 156, 0.3);
+}
+
+/* Navbar glass effect */
+.nav-glass {
+  backdrop-filter: blur(10px);
+  background-color: rgba(26, 36, 51, 0.95); /* Dark blue from logo */
+  border-bottom: 1px solid rgba(212, 193, 156, 0.1);
+}
+
+/* Active link */
+.nav-links a.active {
+  color: #D4C19C; /* Gold color from logo */
+  font-weight: 600;
+}
+
+/* Focus state */
+.nav-links a:focus {
+  outline: none;
+  color: #D4C19C;
+}
+
+/* Hover effect */
+.nav-links a:hover {
+  color: #D4C19C;
+  transform: translateY(-1px);
+}
+
+/* Logo container */
+.nav-logo-container {
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.nav-logo-container:hover {
+  transform: scale(1.02);
+}
+
+/* Mobile menu button */
+.mobile-menu-button {
+  display: none;
+  background: none;
+  border: 1px solid rgba(212, 193, 156, 0.3);
+  color: #D4C19C;
+  padding: 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mobile-menu-button:hover {
+  background: rgba(212, 193, 156, 0.1);
+}
+
+/* Admin link separator */
+.admin-separator {
+  height: 24px;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.1);
+  margin: 0 1rem;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: #1A2433;
+    padding: 1rem 0;
+    gap: 0.5rem;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    z-index: 1000;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav-links.mobile-open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+    padding: 0.75rem 1rem;
+    display: block;
+  }
+
+  .mobile-menu-button {
+    display: block;
+  }
+
+  .admin-separator {
+    display: none;
+  }
+}

@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: var(--text-90);
+  background-color: #fff;
+}
+
+:root{
+  /* 60-30-10 color rule
+     --c-60: dominant (60%) - dark neutral background / primary text
+     --c-30: secondary (30%) - supporting color for surfaces / accents
+     --c-10: accent (10%) - call-to-action / highlights
+  */
+  --c-60: #071124; /* deep charcoal / navy */
+  --c-30: #3b82f6; /* clean blue (primary accent) */
+  --c-10: #f59e0b; /* accent (CTA) */
+  --text-90: #e9f2ff;
+}
+
+/* Heading defaults using Poppins for stronger display */
+h1, h2, h3 {
+  font-family: "Poppins", "Inter", system-ui;
+}
+
+.h1 {
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  line-height: 1.05;
+}
+/* stronger heading shadow for legibility on images */
+.h1 {
+  text-shadow: 0 12px 30px rgba(7,17,36,0.55);
+}
+
+/* larger primary button variant */
+.btn-primary-lg {
+  /* make primary CTA use the 30% blue accent with white text for visibility */
+  background: linear-gradient(90deg, var(--c-30) 0%, color-mix(in srgb, var(--c-30) 80%, white 20%) 70%);
+  color: #ffffff;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  font-size: 1rem;
+}
+/* hero paragraph helper for extra legibility on image backgrounds */
+.hero-lead {
+  box-shadow: 0 20px 48px rgba(11,18,32,0.22);
+  font-weight: 500;
+}
+
+/* Hero panel: centered semi-opaque block behind hero copy for high contrast */
+.hero-panel {
+  background: linear-gradient(180deg, rgba(3,7,18,0.80), rgba(3,7,18,0.72));
+  box-shadow: 0 20px 50px rgba(2,6,23,0.36);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* Decorative blob animations and helpers */
+.blob {
+  transform-origin: center;
+}
+
+@keyframes floatY {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-18px) rotate(3deg) scale(1.02);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes floatX {
+  0% { transform: translateX(0) scale(1); }
+  50% { transform: translateX(12px) scale(1.01); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+.animate-blob-slow {
+  animation: floatY 12s ease-in-out infinite;
+}
+.animate-blob-fast {
+  animation: floatY 9s ease-in-out infinite;
+}
+
+/* Utility for gradient shorthand used in project (maps to tailwind-friendly class usage) */
+.bg-linear-to-b {
+  background-image: linear-gradient(to bottom, var(--tw-gradient-stops));
+}
+.bg-linear-to-t {
+  background-image: linear-gradient(to top, var(--tw-gradient-stops));
+}
+
+/* small glass effect helper */
+.glass {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* animated gradient overlay used in hero to add color shifts */
+@keyframes gradientShift {
+  0% { background-position: 10% 20%; }
+  50% { background-position: 90% 80%; }
+  100% { background-position: 10% 20%; }
+}
+
+.gradient-anim {
+  background: radial-gradient(circle at 10% 20%, rgba(14,165,164,0.18), transparent 15%),
+              radial-gradient(circle at 80% 80%, rgba(249,115,22,0.12), transparent 20%),
+              linear-gradient(90deg, rgba(59,130,246,0.06), rgba(236,72,153,0.03));
+  background-size: 400% 400%;
+  animation: gradientShift 14s ease-in-out infinite;
+}
+
+/* subtle glow for blobs */
+.blob-glow path {
+  filter: drop-shadow(0 12px 40px rgba(0,0,0,0.45));
+}
+
+/* primary button style used in hero */
+.btn-primary {
+  /* primary button uses the 30% blue accent with white text for clarity */
+  background: linear-gradient(90deg, rgba(59,130,246,1) 0%, rgba(37,99,235,1) 100%);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(37,99,235,0.14);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(37,99,235,0.18);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--c-60);
+  border: 1px solid rgba(7,17,36,0.08);
+}
+
+/* helper: use the palette for text and backgrounds */
+.text-primary {
+  color: var(--text-90);
+}
+.text-dark {
+  color: var(--c-60);
+}
+.text-muted {
+  color: rgba(7,17,36,0.64);
+}
+.bg-dominant {
+  background-color: var(--c-60);
+}
+.accent-30 {
+  color: var(--c-30);
+}
+.accent-10-bg {
+  background-color: var(--c-10);
+}
+
+/* Accent background and text helpers for header/footer */
+.bg-accent-30 {
+  background-color: var(--c-30);
+}
+.bg-accent-30-90 {
+  /* much lighter accent bar for subtle branding */
+  background-color: rgba(59,130,246,0.12);
+}
+.text-on-accent {
+  color: var(--c-60); /* dark text for light accent backgrounds */
+}
+
+.footer-gradient {
+  /* subtler, cooler gradient for footer background to improve legibility */
+  background: linear-gradient(180deg, rgba(59,130,246,0.04) 0%, rgba(7,17,36,0.02) 100%);
+}
+
+.nav-glass {
+  background: linear-gradient(180deg, rgba(14,165,164,0.92), rgba(14,165,164,0.86));
+  box-shadow: 0 6px 24px rgba(2,6,23,0.18);
+}
+
+/* Footer CTA styles */
+.footer-cta {
+  background: linear-gradient(90deg, rgba(14,165,164,0.06), rgba(11,18,32,0.02));
+  padding: 2.5rem 1rem;
+  border-radius: 12px;
+}
+

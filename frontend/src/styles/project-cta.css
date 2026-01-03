@@ -1,0 +1,25 @@
+.project-cta-root{position:relative;width:100%;border-radius:12px;overflow:hidden;min-height:220px;margin:0 auto}
+.project-cta-root .cta-graphics{position:absolute;inset:0;z-index:1}
+.project-cta-root .cta-bg{width:100%;height:100%;display:block}
+.project-cta-root .cta-islands{position:absolute;inset:0;pointer-events:none;z-index:2}
+.project-cta-root .cta-islands .island{position:absolute;will-change:transform;transition:transform 400ms cubic-bezier(.2,.9,.2,1)}
+.project-cta-root .cta-islands .island.large{left:6%;top:30%;width:160px;height:120px;opacity:0.95}
+.project-cta-root .cta-islands .island.small{right:8%;top:10%;width:88px;height:68px;opacity:0.95}
+
+.project-cta-root .cta-foreground{position:relative;z-index:6;display:flex;align-items:center;justify-content:center;padding:44px 20px}
+.project-cta-root .cta-card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.04);padding:28px;border-radius:14px;max-width:980px;width:100%;display:flex;align-items:center;gap:24px}
+.cta-text{flex:1}
+.cta-title{font-size:26px;color:var(--text-90);margin:0 0 8px 0;font-weight:800}
+.cta-sub{margin:0;color:var(--text-90);opacity:0.9}
+.cta-actions{display:flex;gap:12px}
+.btn-primary.btn-lg{padding:12px 20px;border-radius:10px}
+.btn-outline{padding:10px 16px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--text-90)}
+
+/* subtle motion for islands */
+.project-cta-root .island-wire{width:100%;height:100%;display:block}
+
+@media (max-width:900px){
+  .project-cta-root .cta-card{flex-direction:column;align-items:flex-start;padding:20px}
+  .project-cta-root .cta-foreground{padding:28px 16px}
+  .project-cta-root{min-height:260px}
+}
